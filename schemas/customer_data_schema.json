@@ -1,0 +1,154 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Customer Data Schema for OOO 'Proizvodstvennaya Kompaniya Gard'",
+  "description": "Schema for collecting and structuring customer information for AI assistant",
+  "type": "object",
+  "properties": {
+    "customer_contact": {
+      "type": "string",
+      "description": "Основная контактная информация клиента: имя, телефон, город/локация",
+      "examples": [
+        "Анна Петрова, +375291234567, Минск",
+        "Иван Сидоров, +375331234567, Гродно",
+        "ООО 'СтройМир', +375291234567, Брест"
+      ]
+    },
+    "customer_type": {
+      "type": "string",
+      "description": "Категория клиента: физическое или юридическое лицо",
+      "enum": ["физическое лицо", "юридическое лицо"],
+      "examples": ["физическое лицо", "юридическое лицо"]
+    },
+    "product_interest": {
+      "type": "string",
+      "description": "Основной продукт, который интересует клиента",
+      "enum": ["тротуарная плитка", "блоки для забора", "оба продукта"],
+      "examples": ["тротуарная плитка", "блоки для забора", "оба продукта"]
+    },
+    "project_parameters": {
+      "type": "string",
+      "description": "Технические характеристики проекта: площадь/объем, назначение, особые требования",
+      "examples": [
+        "50 кв.м, дорожки и парковка, серый цвет",
+        "30 метров забора, классический стиль",
+        "100 кв.м, коммерческий объект, высокая нагрузка"
+      ]
+    },
+    "design_preferences": {
+      "type": "string",
+      "description": "Визуальные предпочтения клиента: цвет, размер, стиль, текстура",
+      "examples": [
+        "серый цвет, плитка 400x400, классический стиль",
+        "красный цвет, брусчатка, декоративный стиль",
+        "натуральные цвета, под камень"
+      ]
+    },
+    "budget_range": {
+      "type": "string",
+      "description": "Ориентировочный бюджет клиента: диапазон цен или готовность к определенной стоимости",
+      "examples": [
+        "до 2000 рублей за кв.м",
+        "1500-2500 рублей за кв.м",
+        "не ограничен",
+        "оптимальное соотношение цена-качество"
+      ]
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Желаемые сроки выполнения проекта: месяц/сезон или конкретные даты",
+      "examples": [
+        "май 2024 года",
+        "июнь-июль 2024",
+        "срочно, в течение недели",
+        "не срочно, планируем на осень"
+      ]
+    },
+    "delivery_requirements": {
+      "type": "string",
+      "description": "Потребности в доставке и монтаже: нужна ли доставка, монтаж, особые условия",
+      "examples": [
+        "нужна доставка, монтаж самостоятельно",
+        "самовывоз, монтаж своими силами",
+        "нужна доставка и монтаж",
+        "доставка в выходные дни"
+      ]
+    },
+    "decision_stage": {
+      "type": "string",
+      "description": "Готовность клиента к покупке: стадия принятия решения",
+      "enum": ["информационный поиск", "сравнение вариантов", "готов к покупке"],
+      "examples": ["информационный поиск", "сравнение вариантов", "готов к покупке"]
+    },
+    "urgency": {
+      "type": "string",
+      "description": "Насколько срочно клиенту нужен продукт",
+      "enum": ["не срочно", "средняя срочность", "очень срочно"],
+      "examples": ["не срочно", "средняя срочность", "очень срочно"]
+    },
+    "competitors": {
+      "type": "string",
+      "description": "Рассматривает ли клиент других поставщиков: упоминания конкурентов или их отсутствие",
+      "examples": [
+        "не указано",
+        "сравниваю с другими производителями",
+        "уже выбрал вас",
+        "рассматриваю 2-3 варианта"
+      ]
+    },
+    "additional_services": {
+      "type": "string",
+      "description": "Потребность в дополнительных услугах: консультации, проектирование, монтаж",
+      "examples": [
+        "консультация по укладке",
+        "проектирование забора",
+        "техническая консультация",
+        "не нужны дополнительные услуги"
+      ]
+    },
+    "comprehensive": {
+      "type": "boolean",
+      "description": "Статус полноты собранной информации: true когда все основные поля заполнены, false если есть пустые поля",
+      "examples": [true, false]
+    },
+    "answer_allowed": {
+      "type": "boolean",
+      "description": "Разрешение на ответы бота: true - бот может отвечать, false - бот перестает писать в чат",
+      "examples": [true, false]
+    }
+  },
+  "required": [
+    "customer_contact",
+    "customer_type", 
+    "product_interest",
+    "project_parameters",
+    "design_preferences",
+    "budget_range",
+    "timeline",
+    "delivery_requirements",
+    "decision_stage",
+    "urgency",
+    "competitors",
+    "additional_services",
+    "comprehensive",
+    "answer_allowed"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "contactValidation": {
+      "type": "object",
+      "properties": {
+        "hasName": {"type": "boolean"},
+        "hasPhone": {"type": "boolean"},
+        "hasLocation": {"type": "boolean"}
+      }
+    },
+    "projectValidation": {
+      "type": "object", 
+      "properties": {
+        "hasArea": {"type": "boolean"},
+        "hasPurpose": {"type": "boolean"},
+        "hasTimeline": {"type": "boolean"}
+      }
+    }
+  }
+} 
